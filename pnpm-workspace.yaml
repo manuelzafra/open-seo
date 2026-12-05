@@ -3,6 +3,9 @@ minimumReleaseAgeExclude:
   - "@every-app/*"
   # The Every App CLI ships beside the SDK on the `next` dist-tag.
   - "everyapp"
+  # TEMPORARY (remove after 2026-12-08): December 2026 security fixes
+  # published inside the 8-day window.
+  - "cross-spawn@7.1.2"
   # TEMPORARY (remove after 2026-10-17): the Every App build
   # (vite.everyapp.config.ts) uses the Cloudflare CLI and its Vite plugin's
   # 2.0 beta, published 2026-10-09.
@@ -69,7 +72,7 @@ overrides:
   # GHSA-737v-mqg7-c878 — waiting on better-auth
   defu: "^6.1.5"
   # GHSA-p98j-92pf-mc4p plus earlier XSS advisories — waiting on posthog-js
-  dompurify: "^3.4.16"
+  dompurify: "^3.5.0"
   # GHSA-v2hh-gcrm-f6hx, GHSA-7p8r-x3mc-p8w7, GHSA-4c8g-83qw-93j6 — waiting on @modelcontextprotocol/sdk
   fast-uri: "^3.1.6"
   # 9 advisories incl. GHSA-88fw-hqm2-52qc (CORS) — waiting on @modelcontextprotocol/sdk
@@ -97,7 +100,7 @@ overrides:
   # September 2026 advisories: keep these fixes within each supported major.
   "@ai-sdk/provider-utils@4": "^4.0.33"
   "@hono/node-server@1": "^1.19.15"
-  "body-parser@2": "^2.3.0"
+  "body-parser@2": "^2.4.0"
   browserslist: "^4.28.7"
   baseline-browser-mapping: "^2.11.0"
   # autumn-js uses query-string 9, which supports the patched ESM decoder.
@@ -106,6 +109,20 @@ overrides:
   mysql2: "^3.23.1"
   "nanoid@3": "^3.3.18"
   "toml@4": "^4.2.0"
+  # December 2026 advisories.
+  # GHSA-jqcg-44mw-7w3h — waiting on express via @modelcontextprotocol/sdk
+  proxy-addr: "^2.0.8"
+  # GHSA-ghv9-86vm-4v8m — waiting on @modelcontextprotocol/client
+  "cross-spawn@7": "^7.1.0"
+  # GHSA-p6vx-979v-rg4c, GHSA-jp82-f5mq-hwhp, GHSA-97r2-qh9m-474h — solid-js/TanStack
+  seroval: "^1.6.8"
+  # GHSA-9qw7-j9xw-fv9c, GHSA-6fxm-h49m-4fg3, GHSA-pvh8-4vwp-j58p
+  isomorphic-git: "^1.38.8"
+  # GHSA-37g9-w4hg-h9qr
+  "ws@8": "^8.23.0"
+  # Single zod 4 copy (was package.json "pnpm.overrides", which made pnpm
+  # skip every override in this file).
+  "zod@4": "4.6.7"
 
 # Cloudflare echoes targeted placement back as `{ mode: "targeted" }` without
 # `region`; 0.28.2's response schema requires it, so alchemy fails a deploy
