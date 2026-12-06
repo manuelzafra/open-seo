@@ -36,4 +36,9 @@ overrides:
   "picomatch@4": "^4.0.4"
   "ws@8": "^8.21.0"
   "esbuild@0.27": "^0.28.1"
-  seroval: "^1.5.3"
+  # GHSA-97r2-qh9m-474h and related fromJSON DoS advisories.
+  seroval: "^1.6.8"
+  # GHSA-68fv-2mgg-jv7q — waiting on postcss.
+  source-map-js: "^1.2.2"
+  # GHSA-mrhx-c7xc-m3w5 — @tanstack/router-generator pins an older zod 4.
+  "zod@4": "^4.6.6"
